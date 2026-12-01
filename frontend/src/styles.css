@@ -1,0 +1,166 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Manrope Variable", Manrope, ui-sans-serif, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f5f5f5;
+  --color-slate-200: #e5e5e5;
+  --color-slate-300: #d4d4d4;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #737373;
+  --color-slate-600: #525252;
+  --color-slate-700: #404040;
+  --color-slate-800: #262626;
+  --color-slate-900: #171717;
+  --color-slate-950: #080808;
+
+  --color-stone-50: #ffffff;
+  --color-stone-100: #f5f5f5;
+  --color-stone-200: #e5e5e5;
+  --color-stone-300: #d4d4d4;
+  --color-stone-400: #a3a3a3;
+  --color-stone-500: #737373;
+  --color-stone-600: #525252;
+  --color-stone-700: #404040;
+  --color-stone-800: #262626;
+  --color-stone-900: #171717;
+  --color-stone-950: #080808;
+
+  --color-emerald-50: #fff7f8;
+  --color-emerald-100: #f8e9ed;
+  --color-emerald-200: #eed0d8;
+  --color-emerald-300: #dba6b4;
+  --color-emerald-400: #c7798d;
+  --color-emerald-500: #a84c65;
+  --color-emerald-600: #8d2c49;
+  --color-emerald-700: #801b40;
+  --color-emerald-800: #5e102a;
+  --color-emerald-900: #470b20;
+  --color-emerald-950: #2d0613;
+
+  --color-red-50: #fff7f8;
+  --color-red-100: #f8e9ed;
+  --color-red-200: #eed0d8;
+  --color-red-300: #dba6b4;
+  --color-red-400: #c7798d;
+  --color-red-500: #a84c65;
+  --color-red-600: #8d2c49;
+  --color-red-700: #761a37;
+  --color-red-800: #5e102a;
+  --color-red-900: #470b20;
+  --color-red-950: #2d0613;
+}
+
+:root {
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+}
+
+.dark {
+  --color-slate-100: #f5ede8;
+  --color-slate-200: #f5ede8;
+  --color-slate-300: #afa3a5;
+  --color-slate-400: #afa3a5;
+  --color-slate-500: #afa3a5;
+  --color-slate-600: #afa3a5;
+  --color-slate-700: #40343a;
+  --color-slate-800: #40343a;
+  --color-slate-900: #242023;
+  --color-slate-950: #171416;
+  --color-emerald-200: #801b40;
+  --color-emerald-300: #801b40;
+  --color-emerald-400: #801b40;
+  --color-emerald-600: #801b40;
+  --color-emerald-700: #801b40;
+  --color-emerald-800: #801b40;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.message-scrollbar {
+  scrollbar-color: #c7798d #f3ede1;
+  scrollbar-width: auto;
+}
+
+.message-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.message-scrollbar::-webkit-scrollbar-track {
+  background: #f3ede1;
+}
+
+.message-scrollbar::-webkit-scrollbar-thumb {
+  border: 3px solid #f3ede1;
+  border-radius: 999px;
+  background: #c7798d;
+}
+
+.message-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a84c65;
+}
+
+.dark .message-scrollbar {
+  scrollbar-color: #801b40 #171416;
+}
+
+.dark .message-scrollbar::-webkit-scrollbar-track {
+  background: #171416;
+}
+
+.dark .message-scrollbar::-webkit-scrollbar-thumb {
+  border-color: #171416;
+  background: #801b40;
+}
+
+.dark .message-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #6b1636;
+}
+
+.conversation-list {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.conversation-list::-webkit-scrollbar {
+  display: none;
+}
