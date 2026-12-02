@@ -2,6 +2,7 @@ import { Sparkles } from "lucide-react";
 import { Outlet } from "react-router";
 import { BrandMark } from "../features/auth/UI/BrandMark.jsx";
 import ThemeToggle from "../features/theme/UI/ThemeToggle.jsx";
+import MantyraLogo from "../components/MantyraLogo.jsx";
 
 export default function AuthLayout() {
   return (
@@ -11,8 +12,7 @@ export default function AuthLayout() {
         <div className="flex min-h-[92px] items-center justify-between lg:hidden">
           <BrandMark />
           <div className="mr-12 flex items-center gap-1.5 rounded-full border border-[#DDD1BA] bg-[#FBF8F1] px-3 py-1.5 text-[11px] font-medium text-emerald-800 dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-200">
-            <Sparkles size={13} />
-            A little more clarity
+            <Sparkles size={13} />A little more clarity
           </div>
         </div>
 
@@ -23,17 +23,26 @@ export default function AuthLayout() {
               <Sparkles size={20} strokeWidth={1.7} />
             </div>
             <h2 className="max-w-[510px] text-[48px] font-medium leading-[1.13] tracking-[-0.06em] xl:text-[56px]">
-              One thoughtful<br />space for <span className="text-slate-400 dark:text-slate-500">every</span><br />big idea.
+              One thoughtful
+              <br />
+              space for{" "}
+              <span className="text-slate-400 dark:text-slate-500">every</span>
+              <br />
+              big idea.
             </h2>
             <p className="mt-5 max-w-[360px] text-[15px] leading-7 text-slate-600 dark:text-slate-400">
-              Meet the AI models you love, without losing the thread of what matters.
+              Meet the AI models you love, without losing the thread of what
+              matters.
             </p>
           </div>
           <div className="relative z-10 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="size-1.5 rounded-full bg-emerald-700 dark:bg-[#801B40]" />
             Built for curiosity. Ready when you are.
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-44 size-[520px] rounded-full border border-[#DDD1BA] dark:border-slate-800">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 -left-44 size-[520px] rounded-full border border-[#DDD1BA] dark:border-slate-800"
+          >
             <div className="absolute inset-9 rounded-full border border-[#DDD1BA] dark:border-slate-800" />
             <div className="absolute inset-[76px] rounded-full border border-[#DDD1BA] dark:border-slate-800" />
             <div className="absolute inset-[143px] rounded-full border border-[#DDD1BA] dark:border-slate-800" />
