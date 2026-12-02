@@ -18,7 +18,7 @@ function cookieOptions() {
   return {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
     maxAge: SEVEN_DAYS,
     path: COOKIE_PATH,
   };
@@ -114,7 +114,12 @@ export async function logout(req, res) {
     }
     if (claims?.id) await clearRefreshToken(claims.id);
   }
-  res.clearCookie(COOKIE_NAME, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: COOKIE_PATH });
+  res.clearCookie(COOKIE_NAME, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+    path: COOKIE_PATH,
+  });
   return sendSuccess(res, 200, "Logged out successfully", {});
 }
 

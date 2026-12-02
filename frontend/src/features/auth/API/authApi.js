@@ -1,7 +1,8 @@
 import axios from "axios";
+import { apiBaseUrl } from "../../api/apiBaseUrl.js";
 
 const client = axios.create({
-  baseURL: "/api/v1/auth",
+  baseURL: `${apiBaseUrl}/auth`,
   withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });

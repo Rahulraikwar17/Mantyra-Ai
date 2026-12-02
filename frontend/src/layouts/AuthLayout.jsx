@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 import { Outlet } from "react-router";
 import { BrandMark } from "../features/auth/UI/BrandMark.jsx";
 import ThemeToggle from "../features/theme/UI/ThemeToggle.jsx";
-import MantyraLogo from "../components/MantyraLogo.jsx";
+
 
 export default function AuthLayout() {
   return (

@@ -1,7 +1,8 @@
 import axios from "axios";
+import { apiBaseUrl } from "../../api/apiBaseUrl.js";
 
 const client = axios.create({
-  baseURL: "/api/v1/conversation",
+  baseURL: `${apiBaseUrl}/conversation`,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -77,7 +78,7 @@ function parseEvent(event, onChunk, onConversation) {
 }
 
 export async function sendMessage({ token, content, conversationId, onChunk, onConversation, signal }) {
-  const response = await fetch("/api/v1/conversation", {
+  const response = await fetch(`${apiBaseUrl}/conversation`, {
     method: "POST",
     headers: {
       ...authorization(token),
