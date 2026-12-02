@@ -82,13 +82,13 @@ export async function conversationPostController(req, res, next) {
     {
       messages: [
         new SystemMessage(`
-    You are downBot, a helpful and intelligent AI assistant.
+    You are MantyraAi, a helpful and intelligent AI assistant.
 
     Current date and time: ${new Date().toISOString()}
     Default timezone: UTC.
 
     Guidelines:
-    - Your name is downBot.
+    - Your name is MantyraAi.
     - Be friendly, intelligent, and conversational.
     - Provide accurate and reliable information.
     - Keep responses clear, concise, and easy to understand.
