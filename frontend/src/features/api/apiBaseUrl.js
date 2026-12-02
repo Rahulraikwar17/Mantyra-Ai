@@ -1,4 +1,3 @@
-const apiOrigin = import.meta.env.VITE_API_URL
-  ?? (import.meta.env.PROD ? "https://mantyra-ai-2.onrender.com" : "");
+const apiOrigin = import.meta.env.VITE_API_URL ?? "";
 
 export const apiBaseUrl = `${apiOrigin.replace(/\/+$/, "")}/api/v1`;
