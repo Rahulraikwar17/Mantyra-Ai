@@ -14,7 +14,7 @@ Set distinct, random secrets of at least 32 characters in `.env`.
 
 ## Frontend connection
 
-Set `FRONTEND_URL` in the backend environment to the frontend's exact origin. It defaults to `http://localhost:5173` outside production and `https://mantyra-ai.vercel.app` in production. The API allows credentialed requests only from that origin. Production refresh cookies use `SameSite=None; Secure` for cross-site requests.
+Set `FRONTEND_URL` in the backend environment to any additional frontend origin. The API always allows the default `http://localhost:5173` in development or `https://mantyra-ai.vercel.app` in production, plus the configured origin. Credentialed requests are allowed only from these exact origins. Production refresh cookies use `SameSite=None; Secure` for cross-site requests.
 
 The Vite development proxy avoids CORS locally:
 

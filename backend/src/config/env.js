@@ -35,23 +35,30 @@ if (!["development", "test", "production"].includes(nodeEnv)) {
   throw new Error("NODE_ENV must be development, test, or production");
 }
 
-const frontendUrlValue = process.env.FRONTEND_URL
-  ?? (nodeEnv === "production" ? "https://mantyra-ai.vercel.app" : "http://localhost:5173");
-let frontendUrl;
-try {
-  const parsedUrl = new URL(frontendUrlValue);
-  if (!["http:", "https:"].includes(parsedUrl.protocol) || parsedUrl.pathname !== "/" || parsedUrl.search || parsedUrl.hash) {
-    throw new Error();
-  }
-  frontendUrl = parsedUrl.origin;
-} catch {
-  throw new Error("FRONTEND_URL must be an absolute URL origin");
+const defaultFrontendUrl = nodeEnv === "production"
+  ? "https://mantyra-ai.vercel.app"
+  : "http://localhost:5173";
+const frontendOrigins = [
+  ...new Set([defaultFrontendUrl, process.env.FRONTEND_URL].filter(Boolean).map((value) => {
+    try {
+      const parsedUrl = new URL(value);
+      if (!["http:", "https:"].includes(parsedUrl.protocol) || parsedUrl.pathname !== "/" || parsedUrl.search || parsedUrl.hash) {
+        throw new Error();
+      }
+      return parsedUrl.origin;
+    } catch {
+      throw new Error("FRONTEND_URL must be an absolute URL origin");
+    }
+  })),
+];
+if (frontendOrigins.length === 0) {
+  throw new Error("At least one frontend origin must be configured");
 }
 
 export const env = Object.freeze({
   port,
   nodeEnv,
-  frontendUrl,
+  frontendOrigins: Object.freeze(frontendOrigins),
   mongoUri: process.env.MONGODB_URI,
   accessTokenSecret: process.env.ACCESS_TOKEN_SECRET,
   refreshTokenSecret: process.env.REFRESH_TOKEN_SECRET,
