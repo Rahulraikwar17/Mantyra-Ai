@@ -49,7 +49,7 @@ const parseOrigin = (value) => {
 const frontendOrigins = [
   ...new Set(
     [
-      "https://mantyra-ai.vercel.app",
+      "https://mantyra-e11mavj30-rahul-raikwars-projects.vercel.app",
       ...(nodeEnv === "production" ? [] : ["http://localhost:5173"]),
       ...(process.env.FRONTEND_URL ?? "").split(",").filter((v) => v.trim()),
     ].map(parseOrigin)
