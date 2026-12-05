@@ -32,6 +32,7 @@ function toError(error) {
   }
 
   const wrapped = new Error(message, { cause: error });
+  wrapped.response = error.response;
   wrapped.status = error.response?.status;
   return wrapped;
 }
